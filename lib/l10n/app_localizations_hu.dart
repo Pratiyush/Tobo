@@ -172,10 +172,15 @@ class AppLocalizationsHu extends AppLocalizations {
   String get levelUpperIntermediate => 'Felső középszint';
 
   @override
+  String get levelAdvanced => 'Haladó szint';
+
+  @override
   String get levelAllInSequence => 'Minden szint sorban';
 
   @override
-  String get levelSequenceSub => 'A1 → A2 → B1 → B2 · ajánlott';
+  String levelSequenceSub(String levels) {
+    return '$levels · ajánlott';
+  }
 
   @override
   String get levelOrChoose => 'Vagy válassz egy vagy több szintet';
@@ -190,6 +195,13 @@ class AppLocalizationsHu extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get levelDownload => 'Letöltés';
+
+  @override
+  String get levelDownloadFailed =>
+      'Letöltési hiba. Ellenőrizd a kapcsolatot, és próbáld újra.';
 
   @override
   String levelBadge(String level) {
@@ -333,6 +345,30 @@ class AppLocalizationsHu extends AppLocalizations {
   String learnPlural(String plural) {
     return 'tsz. $plural';
   }
+
+  @override
+  String get posNoun => 'főnév';
+
+  @override
+  String get posVerb => 'ige';
+
+  @override
+  String get posAdjective => 'melléknév';
+
+  @override
+  String get posAdverb => 'határozószó';
+
+  @override
+  String get posPreposition => 'elöljárószó';
+
+  @override
+  String get posPronoun => 'névmás';
+
+  @override
+  String get posConjunction => 'kötőszó';
+
+  @override
+  String get posPhrase => 'kifejezés';
 
   @override
   String get onboardingIntro =>

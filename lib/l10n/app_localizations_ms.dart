@@ -168,10 +168,15 @@ class AppLocalizationsMs extends AppLocalizations {
   String get levelUpperIntermediate => 'Pertengahan atas';
 
   @override
+  String get levelAdvanced => 'Lanjutan';
+
+  @override
   String get levelAllInSequence => 'Semua tahap mengikut urutan';
 
   @override
-  String get levelSequenceSub => 'A1 → A2 → B1 → B2 · disyorkan';
+  String levelSequenceSub(String levels) {
+    return '$levels · disyorkan';
+  }
 
   @override
   String get levelOrChoose => 'Atau pilih satu tahap atau lebih';
@@ -185,6 +190,13 @@ class AppLocalizationsMs extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get levelDownload => 'Muat turun';
+
+  @override
+  String get levelDownloadFailed =>
+      'Tidak dapat memuat turun. Semak sambungan dan cuba lagi.';
 
   @override
   String levelBadge(String level) {
@@ -325,6 +337,30 @@ class AppLocalizationsMs extends AppLocalizations {
   String learnPlural(String plural) {
     return 'jamak: $plural';
   }
+
+  @override
+  String get posNoun => 'kata nama';
+
+  @override
+  String get posVerb => 'kata kerja';
+
+  @override
+  String get posAdjective => 'kata adjektif';
+
+  @override
+  String get posAdverb => 'kata keterangan';
+
+  @override
+  String get posPreposition => 'kata sendi nama';
+
+  @override
+  String get posPronoun => 'kata ganti nama';
+
+  @override
+  String get posConjunction => 'kata hubung';
+
+  @override
+  String get posPhrase => 'ungkapan';
 
   @override
   String get onboardingIntro =>

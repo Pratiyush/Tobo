@@ -171,10 +171,15 @@ class AppLocalizationsEl extends AppLocalizations {
   String get levelUpperIntermediate => 'Καλή γνώση';
 
   @override
+  String get levelAdvanced => 'Πολύ καλή γνώση';
+
+  @override
   String get levelAllInSequence => 'Όλα τα επίπεδα με τη σειρά';
 
   @override
-  String get levelSequenceSub => 'A1 → A2 → B1 → B2 · προτείνεται';
+  String levelSequenceSub(String levels) {
+    return '$levels · προτείνεται';
+  }
 
   @override
   String get levelOrChoose => 'Ή διάλεξε ένα ή περισσότερα επίπεδα';
@@ -189,6 +194,13 @@ class AppLocalizationsEl extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get levelDownload => 'Λήψη';
+
+  @override
+  String get levelDownloadFailed =>
+      'Η λήψη απέτυχε. Έλεγξε τη σύνδεση και δοκίμασε ξανά.';
 
   @override
   String levelBadge(String level) {
@@ -332,6 +344,30 @@ class AppLocalizationsEl extends AppLocalizations {
   String learnPlural(String plural) {
     return 'πληθ. $plural';
   }
+
+  @override
+  String get posNoun => 'ουσιαστικό';
+
+  @override
+  String get posVerb => 'ρήμα';
+
+  @override
+  String get posAdjective => 'επίθετο';
+
+  @override
+  String get posAdverb => 'επίρρημα';
+
+  @override
+  String get posPreposition => 'πρόθεση';
+
+  @override
+  String get posPronoun => 'αντωνυμία';
+
+  @override
+  String get posConjunction => 'σύνδεσμος';
+
+  @override
+  String get posPhrase => 'έκφραση';
 
   @override
   String get onboardingIntro =>

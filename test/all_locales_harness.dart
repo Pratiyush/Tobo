@@ -14,9 +14,12 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:german_words/content/content_source.dart';
 import 'package:german_words/l10n/l10n_ext.dart';
 import 'package:german_words/l10n/languages.dart';
+import 'package:german_words/models/level.dart';
 import 'package:german_words/models/word.dart';
+import 'package:german_words/providers/level_packs_provider.dart';
 import 'package:german_words/providers/language_provider.dart';
 import 'package:german_words/providers/reminder_provider.dart';
+import 'package:german_words/providers/words_provider.dart';
 import 'package:german_words/screens/der_die_das_screen.dart';
 import 'package:german_words/screens/fallee_screen.dart';
 import 'package:german_words/screens/hive_screen.dart';
@@ -120,6 +123,18 @@ Future<void> _loadRoboto() async {
 /// would push translators into clipped wording. Overflow and RTL checks
 /// still run for them; real rendering is checked on a device
 /// (tools/verify-device.sh screenshots in ar, hi, ta, th, ja).
+/// C1 as Levels shows it at its longest: words on the phone for Home and
+/// the lists, and the download row after a failed try, with its size.
+class _FailedC1 extends LevelPacksNotifier {
+  @override
+  Map<Level, LevelPack> build() => const {
+    Level.c1: LevelPack(PackState.failed, bytes: 1170142),
+  };
+
+  @override
+  Future<void> loadSizes() async {}
+}
+
 const squareGlyphScripts = {
   'ar', 'fa', 'ur', 'he', 'hi', 'bn', 'ta', 'th', 'ja', 'ko', 'zh', //
 };
@@ -170,7 +185,8 @@ void runLocaleFitTests({
       addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
 
       final c = await createContainer(
-        words: _deck,
+        words: [..._deck, ...c1Words()],
+        overrides: [levelPacksProvider.overrideWith(_FailedC1.new)],
         prefs: {
           appLanguageKey: language.tag,
           // Rows that only show when on.
@@ -244,6 +260,8 @@ void runLocaleFitTests({
       await visit(const LanguageScreen());
       await visit(const OnboardingScreen());
       await visit(const WordListScreen(number: 1));
+      await visit(WordListScreen(number: c.read(wordListsProvider).length));
+      await visit(LearnScreen(words: c1Words()));
       await visit(LearnScreen(words: words));
       where = 'LearnScreen (back)';
       navigator.push(

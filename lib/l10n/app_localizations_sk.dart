@@ -180,10 +180,15 @@ class AppLocalizationsSk extends AppLocalizations {
   String get levelUpperIntermediate => 'Vyššie stredne pokročilý';
 
   @override
+  String get levelAdvanced => 'Pokročilý';
+
+  @override
   String get levelAllInSequence => 'Všetky úrovne postupne';
 
   @override
-  String get levelSequenceSub => 'A1 → A2 → B1 → B2 · odporúčané';
+  String levelSequenceSub(String levels) {
+    return '$levels · odporúčané';
+  }
 
   @override
   String get levelOrChoose => 'Alebo vyber jednu či viac úrovní';
@@ -200,6 +205,13 @@ class AppLocalizationsSk extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get levelDownload => 'Stiahnuť';
+
+  @override
+  String get levelDownloadFailed =>
+      'Sťahovanie zlyhalo. Skontroluj pripojenie a skús to znova.';
 
   @override
   String levelBadge(String level) {
@@ -351,6 +363,30 @@ class AppLocalizationsSk extends AppLocalizations {
   String learnPlural(String plural) {
     return 'mn. č. $plural';
   }
+
+  @override
+  String get posNoun => 'podstatné meno';
+
+  @override
+  String get posVerb => 'sloveso';
+
+  @override
+  String get posAdjective => 'prídavné meno';
+
+  @override
+  String get posAdverb => 'príslovka';
+
+  @override
+  String get posPreposition => 'predložka';
+
+  @override
+  String get posPronoun => 'zámeno';
+
+  @override
+  String get posConjunction => 'spojka';
+
+  @override
+  String get posPhrase => 'ustálené spojenie';
 
   @override
   String get onboardingIntro => 'Uč sa nemecké slová hrou. Akú máš úroveň?';

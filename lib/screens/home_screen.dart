@@ -9,6 +9,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../widgets/content_update.dart';
 import '../ads/ad_widgets.dart';
 import '../data/word_repository.dart';
+import '../providers/level_packs_provider.dart';
 import '../providers/progress_provider.dart';
 import '../providers/stats_provider.dart';
 import '../providers/words_provider.dart';
@@ -281,11 +282,16 @@ class _LevelProgress extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final choice = ref.watch(settingsProvider.select((s) => s.levels));
     final progress = ref.watch(levelProgressProvider);
+    // C1 shows once its words are downloaded, never as "0/0".
+    final levels = [
+      for (final level in choice.active)
+        if (!level.downloads || progress[level]!.total > 0) level,
+    ];
     final theme = Theme.of(context);
     return Row(
       children: [
-        for (final level in choice.active) ...[
-          if (level != choice.active.first) const SizedBox(width: 8),
+        for (final level in levels) ...[
+          if (level != levels.first) const SizedBox(width: 8),
           Expanded(
             child: Semantics(
               label: context.l10n.homeLevelProgress(
@@ -301,13 +307,19 @@ class _LevelProgress extends ConsumerWidget {
                     children: [
                       LevelBadge(level: level),
                       const SizedBox(width: 4),
+                      // Shrinks rather than cuts "12/2245" when five levels
+                      // share a 360 dp row.
                       Flexible(
-                        child: Text(
-                          '${progress[level]!.learned}/${progress[level]!.total}',
-                          overflow: TextOverflow.ellipsis,
-                          style: theme.textTheme.labelMedium?.copyWith(
-                            color: Colors.white,
-                            fontWeight: FontWeight.w800,
+                        child: FittedBox(
+                          fit: BoxFit.scaleDown,
+                          alignment: AlignmentDirectional.centerStart,
+                          child: Text(
+                            '${progress[level]!.learned}/${progress[level]!.total}',
+                            maxLines: 1,
+                            style: theme.textTheme.labelMedium?.copyWith(
+                              color: Colors.white,
+                              fontWeight: FontWeight.w800,
+                            ),
                           ),
                         ),
                       ),

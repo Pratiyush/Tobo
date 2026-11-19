@@ -165,10 +165,15 @@ class AppLocalizationsJa extends AppLocalizations {
   String get levelUpperIntermediate => '中上級';
 
   @override
+  String get levelAdvanced => '上級';
+
+  @override
   String get levelAllInSequence => '全レベルを順番に';
 
   @override
-  String get levelSequenceSub => 'A1 → A2 → B1 → B2 · おすすめ';
+  String levelSequenceSub(String levels) {
+    return '$levels · おすすめ';
+  }
 
   @override
   String get levelOrChoose => 'またはレベルを選ぶ（複数可）';
@@ -182,6 +187,12 @@ class AppLocalizationsJa extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get levelDownload => 'ダウンロード';
+
+  @override
+  String get levelDownloadFailed => 'ダウンロードできませんでした。接続を確認してもう一度お試しください。';
 
   @override
   String levelBadge(String level) {
@@ -317,6 +328,30 @@ class AppLocalizationsJa extends AppLocalizations {
   String learnPlural(String plural) {
     return '複数形：$plural';
   }
+
+  @override
+  String get posNoun => '名詞';
+
+  @override
+  String get posVerb => '動詞';
+
+  @override
+  String get posAdjective => '形容詞';
+
+  @override
+  String get posAdverb => '副詞';
+
+  @override
+  String get posPreposition => '前置詞';
+
+  @override
+  String get posPronoun => '代名詞';
+
+  @override
+  String get posConjunction => '接続詞';
+
+  @override
+  String get posPhrase => '慣用句';
 
   @override
   String get onboardingIntro => '遊びながらドイツ語の単語を覚えよう。あなたのレベルは？';

@@ -173,10 +173,15 @@ class AppLocalizationsTa extends AppLocalizations {
   String get levelUpperIntermediate => 'உயர் இடைநிலை';
 
   @override
+  String get levelAdvanced => 'மேம்பட்ட நிலை';
+
+  @override
   String get levelAllInSequence => 'எல்லா நிலைகளும் வரிசையாக';
 
   @override
-  String get levelSequenceSub => 'A1 → A2 → B1 → B2 · பரிந்துரை';
+  String levelSequenceSub(String levels) {
+    return '$levels · பரிந்துரை';
+  }
 
   @override
   String get levelOrChoose => 'அல்லது ஒன்று அல்லது பல நிலைகளைத் தேர்வுசெய்க';
@@ -191,6 +196,13 @@ class AppLocalizationsTa extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get levelDownload => 'பதிவிறக்கு';
+
+  @override
+  String get levelDownloadFailed =>
+      'பதிவிறக்க முடியவில்லை. இணைப்பைச் சரிபார்த்து மீண்டும் முயலவும்.';
 
   @override
   String levelBadge(String level) {
@@ -336,6 +348,30 @@ class AppLocalizationsTa extends AppLocalizations {
   String learnPlural(String plural) {
     return 'பன்மை: $plural';
   }
+
+  @override
+  String get posNoun => 'பெயர்ச்சொல்';
+
+  @override
+  String get posVerb => 'வினைச்சொல்';
+
+  @override
+  String get posAdjective => 'பெயரடை';
+
+  @override
+  String get posAdverb => 'வினையடை';
+
+  @override
+  String get posPreposition => 'முன்னிடைச்சொல்';
+
+  @override
+  String get posPronoun => 'பிரதிப்பெயர்';
+
+  @override
+  String get posConjunction => 'இணைப்புச்சொல்';
+
+  @override
+  String get posPhrase => 'மரபுத்தொடர்';
 
   @override
   String get onboardingIntro =>

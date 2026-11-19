@@ -175,10 +175,15 @@ class AppLocalizationsHe extends AppLocalizations {
   String get levelUpperIntermediate => 'בינוני-מתקדם';
 
   @override
+  String get levelAdvanced => 'מתקדם';
+
+  @override
   String get levelAllInSequence => 'כל הרמות לפי הסדר';
 
   @override
-  String get levelSequenceSub => 'A1 → A2 → B1 → B2 · מומלץ';
+  String levelSequenceSub(String levels) {
+    return '$levels · מומלץ';
+  }
 
   @override
   String get levelOrChoose => 'או לבחור רמה אחת או יותר';
@@ -194,6 +199,13 @@ class AppLocalizationsHe extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get levelDownload => 'הורדה';
+
+  @override
+  String get levelDownloadFailed =>
+      'ההורדה נכשלה. כדאי לבדוק את החיבור ולנסות שוב.';
 
   @override
   String levelBadge(String level) {
@@ -339,6 +351,30 @@ class AppLocalizationsHe extends AppLocalizations {
   String learnPlural(String plural) {
     return 'רבים: $plural';
   }
+
+  @override
+  String get posNoun => 'שם עצם';
+
+  @override
+  String get posVerb => 'פועל';
+
+  @override
+  String get posAdjective => 'שם תואר';
+
+  @override
+  String get posAdverb => 'תואר הפועל';
+
+  @override
+  String get posPreposition => 'מילת יחס';
+
+  @override
+  String get posPronoun => 'כינוי גוף';
+
+  @override
+  String get posConjunction => 'מילת חיבור';
+
+  @override
+  String get posPhrase => 'ביטוי';
 
   @override
   String get onboardingIntro =>

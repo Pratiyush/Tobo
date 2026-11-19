@@ -165,10 +165,15 @@ class AppLocalizationsKo extends AppLocalizations {
   String get levelUpperIntermediate => '중상급';
 
   @override
+  String get levelAdvanced => '고급';
+
+  @override
   String get levelAllInSequence => '모든 레벨을 순서대로';
 
   @override
-  String get levelSequenceSub => 'A1 → A2 → B1 → B2 · 추천';
+  String levelSequenceSub(String levels) {
+    return '$levels · 추천';
+  }
 
   @override
   String get levelOrChoose => '또는 레벨을 하나 이상 고르세요';
@@ -182,6 +187,12 @@ class AppLocalizationsKo extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get levelDownload => '다운로드';
+
+  @override
+  String get levelDownloadFailed => '다운로드하지 못했어요. 연결을 확인하고 다시 시도해 주세요.';
 
   @override
   String levelBadge(String level) {
@@ -317,6 +328,30 @@ class AppLocalizationsKo extends AppLocalizations {
   String learnPlural(String plural) {
     return '복수 $plural';
   }
+
+  @override
+  String get posNoun => '명사';
+
+  @override
+  String get posVerb => '동사';
+
+  @override
+  String get posAdjective => '형용사';
+
+  @override
+  String get posAdverb => '부사';
+
+  @override
+  String get posPreposition => '전치사';
+
+  @override
+  String get posPronoun => '대명사';
+
+  @override
+  String get posConjunction => '접속사';
+
+  @override
+  String get posPhrase => '관용구';
 
   @override
   String get onboardingIntro => '게임하며 독일어 단어를 배워요. 지금 레벨이 어느 정도예요?';

@@ -21,6 +21,30 @@ String levelName(AppLocalizations l, Level level) => switch (level) {
   Level.a2 => l.levelElementary,
   Level.b1 => l.levelIntermediate,
   Level.b2 => l.levelUpperIntermediate,
+  Level.c1 => l.levelAdvanced,
+};
+
+/// The level codes in order, "A1 → A2 → B1 → B2 → C1" (never translated).
+String levelPath(Iterable<Level> levels) =>
+    [for (final level in levels) level.label].join(' → ');
+
+/// A download size, "1.1 MB".
+String contentSize(AppLocalizations l, int bytes) =>
+    l.contentMb(bytes / 1048576);
+
+/// The part of speech under a word on the Learn card ("noun", "phrase" for
+/// a fixed expression the decks mark `other`), or null for one we have no
+/// name for, which then shows nothing.
+String? posLabel(AppLocalizations l, String pos) => switch (pos) {
+  'noun' => l.posNoun,
+  'verb' => l.posVerb,
+  'adjective' => l.posAdjective,
+  'adverb' => l.posAdverb,
+  'preposition' => l.posPreposition,
+  'pronoun' => l.posPronoun,
+  'conjunction' => l.posConjunction,
+  'other' || 'phrase' => l.posPhrase,
+  _ => null,
 };
 
 /// "All levels in sequence", or the chosen codes: "A2 + B1".

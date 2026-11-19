@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:german_words/ads/ads_service.dart';
 import 'package:german_words/app.dart';
+import 'package:german_words/content/content_client.dart';
 import 'package:german_words/content/content_source.dart';
 import 'package:german_words/content/network_info.dart';
 import 'package:german_words/data/word_repository.dart';
@@ -19,8 +20,39 @@ import 'package:german_words/services/reminders.dart';
 import 'package:german_words/theme/app_theme.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'c1_fixture.dart';
+
 /// The real deck, read straight from the asset file.
 final List<Word> deck = parseWords(File(wordsAsset).readAsStringSync());
+
+/// The C1 fixture's words in Wortschatz's shape (the adult one left out),
+/// as a download installs them.
+List<Word> c1Words() => [
+  for (final row in levelRowsFromCdn(c1Pack['words']! as List))
+    Word.fromJson(row),
+];
+
+/// Serves a map of path -> bytes and records what was fetched.
+class FakeFetcher implements ContentFetcher {
+  FakeFetcher(this.files, {this.etag = '"e1"'});
+
+  final Map<String, List<int>> files;
+  final String etag;
+  final fetched = <String>[];
+
+  @override
+  Future<FetchResult> get(Uri url, {String? etag}) async {
+    final path = url.path.substring(1);
+    fetched.add(path);
+    if (etag != null && etag == this.etag && path == 'manifest.json') {
+      return FetchResult(304, const [], etag);
+    }
+    final body = files[path];
+    return body == null
+        ? const FetchResult(404, [], null)
+        : FetchResult(200, body, this.etag);
+  }
+}
 
 /// Records calls instead of talking to the platform TTS engine.
 class FakeSpeechEngine implements SpeechEngine {
@@ -112,7 +144,7 @@ Future<ProviderContainer> createContainer({
   return ProviderContainer(
     overrides: [
       sharedPreferencesProvider.overrideWithValue(instance),
-      wordsProvider.overrideWithValue(words ?? deck),
+      deckProvider.overrideWithValue(words ?? deck),
       speechEngineProvider.overrideWithValue(engine ?? FakeSpeechEngine()),
       audioEngineProvider.overrideWithValue(audio ?? FakeAudioEngine()),
       contentSourceProvider.overrideWithValue(content ?? FakeContentSource()),

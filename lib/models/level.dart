@@ -3,7 +3,10 @@ enum Level {
   a1('A1'),
   a2('A2'),
   b1('B1'),
-  b2('B2');
+  b2('B2'),
+
+  /// Not bundled: its words download from the CDN (Settings → Levels).
+  c1('C1');
 
   const Level(this.label);
 
@@ -21,7 +24,7 @@ enum Level {
   }
 }
 
-/// What the learner chose: every level in sequence (A1 → A2 → B1 → B2, the
+/// What the learner chose: every level in sequence (A1 → … → C1, the
 /// default), or one or more levels.
 class LevelChoice {
   const LevelChoice.sequence() : sequence = true, levels = const {};

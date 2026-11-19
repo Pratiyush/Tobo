@@ -172,10 +172,15 @@ class AppLocalizationsPt extends AppLocalizations {
   String get levelUpperIntermediate => 'Intermediário avançado';
 
   @override
+  String get levelAdvanced => 'Avançado';
+
+  @override
   String get levelAllInSequence => 'Todos os níveis em ordem';
 
   @override
-  String get levelSequenceSub => 'A1 → A2 → B1 → B2 · recomendado';
+  String levelSequenceSub(String levels) {
+    return '$levels · recomendado';
+  }
 
   @override
   String get levelOrChoose => 'Ou escolha um ou mais níveis';
@@ -190,6 +195,13 @@ class AppLocalizationsPt extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get levelDownload => 'Baixar';
+
+  @override
+  String get levelDownloadFailed =>
+      'Falha no download. Verifique sua conexão e tente de novo.';
 
   @override
   String levelBadge(String level) {
@@ -335,6 +347,30 @@ class AppLocalizationsPt extends AppLocalizations {
   String learnPlural(String plural) {
     return 'pl. $plural';
   }
+
+  @override
+  String get posNoun => 'substantivo';
+
+  @override
+  String get posVerb => 'verbo';
+
+  @override
+  String get posAdjective => 'adjetivo';
+
+  @override
+  String get posAdverb => 'advérbio';
+
+  @override
+  String get posPreposition => 'preposição';
+
+  @override
+  String get posPronoun => 'pronome';
+
+  @override
+  String get posConjunction => 'conjunção';
+
+  @override
+  String get posPhrase => 'expressão';
 
   @override
   String get onboardingIntro =>
@@ -839,10 +875,15 @@ class AppLocalizationsPtPt extends AppLocalizationsPt {
   String get levelUpperIntermediate => 'Intermédio avançado';
 
   @override
+  String get levelAdvanced => 'Avançado';
+
+  @override
   String get levelAllInSequence => 'Todos os níveis por ordem';
 
   @override
-  String get levelSequenceSub => 'A1 → A2 → B1 → B2 · recomendado';
+  String levelSequenceSub(String levels) {
+    return '$levels · recomendado';
+  }
 
   @override
   String get levelOrChoose => 'Ou escolhe um ou mais níveis';
@@ -857,6 +898,13 @@ class AppLocalizationsPtPt extends AppLocalizationsPt {
     );
     return '$_temp0';
   }
+
+  @override
+  String get levelDownload => 'Transferir';
+
+  @override
+  String get levelDownloadFailed =>
+      'Falha na transferência. Verifica a ligação e tenta de novo.';
 
   @override
   String levelBadge(String level) {
@@ -1000,6 +1048,30 @@ class AppLocalizationsPtPt extends AppLocalizationsPt {
   String learnPlural(String plural) {
     return 'pl. $plural';
   }
+
+  @override
+  String get posNoun => 'nome';
+
+  @override
+  String get posVerb => 'verbo';
+
+  @override
+  String get posAdjective => 'adjetivo';
+
+  @override
+  String get posAdverb => 'advérbio';
+
+  @override
+  String get posPreposition => 'preposição';
+
+  @override
+  String get posPronoun => 'pronome';
+
+  @override
+  String get posConjunction => 'conjunção';
+
+  @override
+  String get posPhrase => 'expressão';
 
   @override
   String get onboardingIntro =>

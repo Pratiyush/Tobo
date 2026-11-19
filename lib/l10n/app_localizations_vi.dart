@@ -168,10 +168,15 @@ class AppLocalizationsVi extends AppLocalizations {
   String get levelUpperIntermediate => 'Trung cao cấp';
 
   @override
+  String get levelAdvanced => 'Cao cấp';
+
+  @override
   String get levelAllInSequence => 'Mọi cấp độ theo thứ tự';
 
   @override
-  String get levelSequenceSub => 'A1 → A2 → B1 → B2 · đề xuất';
+  String levelSequenceSub(String levels) {
+    return '$levels · đề xuất';
+  }
 
   @override
   String get levelOrChoose => 'Hoặc chọn một hay nhiều cấp độ';
@@ -185,6 +190,13 @@ class AppLocalizationsVi extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get levelDownload => 'Tải xuống';
+
+  @override
+  String get levelDownloadFailed =>
+      'Không tải xuống được. Hãy kiểm tra kết nối và thử lại.';
 
   @override
   String levelBadge(String level) {
@@ -324,6 +336,30 @@ class AppLocalizationsVi extends AppLocalizations {
   String learnPlural(String plural) {
     return 'số nhiều: $plural';
   }
+
+  @override
+  String get posNoun => 'danh từ';
+
+  @override
+  String get posVerb => 'động từ';
+
+  @override
+  String get posAdjective => 'tính từ';
+
+  @override
+  String get posAdverb => 'trạng từ';
+
+  @override
+  String get posPreposition => 'giới từ';
+
+  @override
+  String get posPronoun => 'đại từ';
+
+  @override
+  String get posConjunction => 'liên từ';
+
+  @override
+  String get posPhrase => 'thành ngữ';
 
   @override
   String get onboardingIntro =>

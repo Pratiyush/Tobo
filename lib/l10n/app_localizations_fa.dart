@@ -171,10 +171,15 @@ class AppLocalizationsFa extends AppLocalizations {
   String get levelUpperIntermediate => 'فوق متوسط';
 
   @override
+  String get levelAdvanced => 'پیشرفته';
+
+  @override
   String get levelAllInSequence => 'همهٔ سطح‌ها به ترتیب';
 
   @override
-  String get levelSequenceSub => 'A1 → A2 → B1 → B2 · پیشنهادی';
+  String levelSequenceSub(String levels) {
+    return '$levels · پیشنهادی';
+  }
 
   @override
   String get levelOrChoose => 'یا یک یا چند سطح انتخاب کنید';
@@ -189,6 +194,13 @@ class AppLocalizationsFa extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get levelDownload => 'دانلود';
+
+  @override
+  String get levelDownloadFailed =>
+      'دانلود انجام نشد. اتصال را بررسی و دوباره تلاش کنید.';
 
   @override
   String levelBadge(String level) {
@@ -332,6 +344,30 @@ class AppLocalizationsFa extends AppLocalizations {
   String learnPlural(String plural) {
     return 'جمع: $plural';
   }
+
+  @override
+  String get posNoun => 'اسم';
+
+  @override
+  String get posVerb => 'فعل';
+
+  @override
+  String get posAdjective => 'صفت';
+
+  @override
+  String get posAdverb => 'قید';
+
+  @override
+  String get posPreposition => 'حرف اضافه';
+
+  @override
+  String get posPronoun => 'ضمیر';
+
+  @override
+  String get posConjunction => 'حرف ربط';
+
+  @override
+  String get posPhrase => 'اصطلاح';
 
   @override
   String get onboardingIntro =>

@@ -9,8 +9,14 @@ import 'settings_provider.dart';
 /// Today's board for the learner's level.
 final dailyHiveProvider = Provider<DailyHive>((ref) {
   final now = ref.watch(clockProvider)();
-  final chosen = ref.watch(settingsProvider.select((s) => s.levels)).active;
   final progress = ref.watch(levelProgressProvider);
+  final levels = ref.watch(settingsProvider.select((s) => s.levels)).active;
+  // A level with no words yet (C1 before its download) never gets a board.
+  final withWords = [
+    for (final l in levels)
+      if (progress[l]!.total > 0) l,
+  ];
+  final chosen = withWords.isEmpty ? levels : withWords;
   return DailyHive(
     DateTime(now.year, now.month, now.day),
     dailyLevel(chosen, (l) => progress[l]!.learned < progress[l]!.total),

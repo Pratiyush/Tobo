@@ -29,7 +29,6 @@ import 'package:german_words/screens/spelling_screen.dart';
 import 'package:german_words/screens/word_list_screen.dart';
 
 import 'ads_test.dart' show FakeAdsService;
-import 'content_client_test.dart' show FakeFetcher;
 import 'helpers.dart';
 
 /// True when this process's local time zone has DST (Europe/Berlin in CI).

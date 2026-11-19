@@ -5,7 +5,7 @@ import '../theme/app_theme.dart';
 import '../l10n/l10n_ext.dart';
 
 /// "A1" pill. Colours pass WCAG AA: ink on green and orange, white on blue
-/// and flag red.
+/// and flag red, gold on black (C1).
 class LevelBadge extends StatelessWidget {
   const LevelBadge({super.key, required this.level, this.large = false});
 
@@ -17,6 +17,7 @@ class LevelBadge extends StatelessWidget {
     Level.a2 => (AppColors.blueBottom, Colors.white),
     Level.b1 => (AppColors.orange, AppColors.ink),
     Level.b2 => (AppColors.die, Colors.white),
+    Level.c1 => (AppColors.der, AppColors.gold),
   };
 
   @override

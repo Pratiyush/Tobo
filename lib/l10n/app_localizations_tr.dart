@@ -171,10 +171,15 @@ class AppLocalizationsTr extends AppLocalizations {
   String get levelUpperIntermediate => 'Orta üstü';
 
   @override
+  String get levelAdvanced => 'İleri';
+
+  @override
   String get levelAllInSequence => 'Tüm seviyeler sırayla';
 
   @override
-  String get levelSequenceSub => 'A1 → A2 → B1 → B2 · önerilen';
+  String levelSequenceSub(String levels) {
+    return '$levels · önerilen';
+  }
 
   @override
   String get levelOrChoose => 'Ya da bir veya birkaç seviye seç';
@@ -189,6 +194,13 @@ class AppLocalizationsTr extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get levelDownload => 'İndir';
+
+  @override
+  String get levelDownloadFailed =>
+      'İndirilemedi. Bağlantını kontrol et ve tekrar dene.';
 
   @override
   String levelBadge(String level) {
@@ -332,6 +344,30 @@ class AppLocalizationsTr extends AppLocalizations {
   String learnPlural(String plural) {
     return 'çoğ. $plural';
   }
+
+  @override
+  String get posNoun => 'isim';
+
+  @override
+  String get posVerb => 'fiil';
+
+  @override
+  String get posAdjective => 'sıfat';
+
+  @override
+  String get posAdverb => 'zarf';
+
+  @override
+  String get posPreposition => 'edat';
+
+  @override
+  String get posPronoun => 'zamir';
+
+  @override
+  String get posConjunction => 'bağlaç';
+
+  @override
+  String get posPhrase => 'deyim';
 
   @override
   String get onboardingIntro =>

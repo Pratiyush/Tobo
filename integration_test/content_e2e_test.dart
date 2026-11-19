@@ -81,7 +81,7 @@ void main() {
           sharedPreferencesProvider.overrideWithValue(prefs),
           contentSourceProvider.overrideWithValue(content),
           contentStoreProvider.overrideWithValue(store),
-          wordsProvider.overrideWithValue(words),
+          deckProvider.overrideWithValue(words),
           audioEngineProvider.overrideWithValue(audio),
         ],
       );

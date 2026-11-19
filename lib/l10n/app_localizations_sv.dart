@@ -172,10 +172,15 @@ class AppLocalizationsSv extends AppLocalizations {
   String get levelUpperIntermediate => 'Övre mellannivå';
 
   @override
+  String get levelAdvanced => 'Avancerad';
+
+  @override
   String get levelAllInSequence => 'Alla nivåer i ordning';
 
   @override
-  String get levelSequenceSub => 'A1 → A2 → B1 → B2 · rekommenderas';
+  String levelSequenceSub(String levels) {
+    return '$levels · rekommenderas';
+  }
 
   @override
   String get levelOrChoose => 'Eller välj en eller flera nivåer';
@@ -190,6 +195,13 @@ class AppLocalizationsSv extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get levelDownload => 'Ladda ner';
+
+  @override
+  String get levelDownloadFailed =>
+      'Kunde inte ladda ner. Kolla anslutningen och försök igen.';
 
   @override
   String levelBadge(String level) {
@@ -334,6 +346,30 @@ class AppLocalizationsSv extends AppLocalizations {
   String learnPlural(String plural) {
     return 'pl. $plural';
   }
+
+  @override
+  String get posNoun => 'substantiv';
+
+  @override
+  String get posVerb => 'verb';
+
+  @override
+  String get posAdjective => 'adjektiv';
+
+  @override
+  String get posAdverb => 'adverb';
+
+  @override
+  String get posPreposition => 'preposition';
+
+  @override
+  String get posPronoun => 'pronomen';
+
+  @override
+  String get posConjunction => 'konjunktion';
+
+  @override
+  String get posPhrase => 'fast uttryck';
 
   @override
   String get onboardingIntro =>

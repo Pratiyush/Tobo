@@ -9,8 +9,6 @@ import '../theme/app_theme.dart';
 import 'common.dart';
 import '../l10n/l10n_ext.dart';
 
-String _mb(AppLocalizations l, int bytes) => l.contentMb(bytes / 1048576);
-
 /// Home: a non-blocking card when newer word data is available.
 class ContentUpdateCard extends ConsumerWidget {
   const ContentUpdateCard({super.key});
@@ -20,7 +18,9 @@ class ContentUpdateCard extends ConsumerWidget {
     final check = ref.watch(contentUpdateProvider);
     final l = context.l10n;
     final text = switch (check.state) {
-      UpdateState.available => l.contentBanner(_mb(l, check.downloadBytes)),
+      UpdateState.available => l.contentBanner(
+        contentSize(l, check.downloadBytes),
+      ),
       UpdateState.updating => l.contentUpdating,
       UpdateState.updated => l.contentUpdatedBanner,
       _ => null,
@@ -67,7 +67,7 @@ class ContentUpdateTile extends ConsumerWidget {
       UpdateState.available => (
         l.contentAvailable(
           check.manifest!.contentVersion,
-          _mb(l, check.downloadBytes),
+          contentSize(l, check.downloadBytes),
         ),
         l.contentUpdate,
         notifier.update,

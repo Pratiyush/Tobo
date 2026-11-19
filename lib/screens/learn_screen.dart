@@ -201,13 +201,15 @@ class _Front extends StatelessWidget {
                     ),
                   ),
                 ],
-                const SizedBox(height: 8),
-                Text(
-                  word.pos,
-                  style: theme.textTheme.labelLarge?.copyWith(
-                    color: AppColors.inkSoft,
+                if (posLabel(context.l10n, word.pos) case final pos?) ...[
+                  const SizedBox(height: 8),
+                  Text(
+                    pos,
+                    style: theme.textTheme.labelLarge?.copyWith(
+                      color: AppColors.inkSoft,
+                    ),
                   ),
-                ),
+                ],
                 const SizedBox(height: 28),
                 SpeakButton(word: word, size: 72, filled: true),
               ],

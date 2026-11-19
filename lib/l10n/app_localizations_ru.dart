@@ -180,10 +180,15 @@ class AppLocalizationsRu extends AppLocalizations {
   String get levelUpperIntermediate => 'Выше среднего';
 
   @override
+  String get levelAdvanced => 'Продвинутый';
+
+  @override
   String get levelAllInSequence => 'Все уровни по порядку';
 
   @override
-  String get levelSequenceSub => 'A1 → A2 → B1 → B2 · рекомендуем';
+  String levelSequenceSub(String levels) {
+    return '$levels · рекомендуем';
+  }
 
   @override
   String get levelOrChoose => 'Или выбери один или несколько уровней';
@@ -200,6 +205,13 @@ class AppLocalizationsRu extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get levelDownload => 'Скачать';
+
+  @override
+  String get levelDownloadFailed =>
+      'Не удалось скачать. Проверь подключение и попробуй снова.';
 
   @override
   String levelBadge(String level) {
@@ -355,6 +367,30 @@ class AppLocalizationsRu extends AppLocalizations {
   String learnPlural(String plural) {
     return 'мн. ч. $plural';
   }
+
+  @override
+  String get posNoun => 'существительное';
+
+  @override
+  String get posVerb => 'глагол';
+
+  @override
+  String get posAdjective => 'прилагательное';
+
+  @override
+  String get posAdverb => 'наречие';
+
+  @override
+  String get posPreposition => 'предлог';
+
+  @override
+  String get posPronoun => 'местоимение';
+
+  @override
+  String get posConjunction => 'союз';
+
+  @override
+  String get posPhrase => 'выражение';
 
   @override
   String get onboardingIntro =>

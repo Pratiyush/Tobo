@@ -187,10 +187,15 @@ class AppLocalizationsAr extends AppLocalizations {
   String get levelUpperIntermediate => 'فوق المتوسط';
 
   @override
+  String get levelAdvanced => 'متقدّم';
+
+  @override
   String get levelAllInSequence => 'كل المستويات بالترتيب';
 
   @override
-  String get levelSequenceSub => 'A1 → A2 → B1 → B2 · موصى به';
+  String levelSequenceSub(String levels) {
+    return '$levels · موصى به';
+  }
 
   @override
   String get levelOrChoose => 'أو يمكنك اختيار مستوى أو أكثر';
@@ -209,6 +214,13 @@ class AppLocalizationsAr extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get levelDownload => 'تنزيل';
+
+  @override
+  String get levelDownloadFailed =>
+      'تعذّر التنزيل. تحقّق من اتصالك وحاول مرة أخرى.';
 
   @override
   String levelBadge(String level) {
@@ -365,6 +377,30 @@ class AppLocalizationsAr extends AppLocalizations {
   String learnPlural(String plural) {
     return 'الجمع: $plural';
   }
+
+  @override
+  String get posNoun => 'اسم';
+
+  @override
+  String get posVerb => 'فعل';
+
+  @override
+  String get posAdjective => 'صفة';
+
+  @override
+  String get posAdverb => 'ظرف';
+
+  @override
+  String get posPreposition => 'حرف جر';
+
+  @override
+  String get posPronoun => 'ضمير';
+
+  @override
+  String get posConjunction => 'حرف عطف';
+
+  @override
+  String get posPhrase => 'تعبير';
 
   @override
   String get onboardingIntro => 'تعلّم كلمات ألمانية باللعب. ما مستواك؟';

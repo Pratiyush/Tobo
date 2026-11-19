@@ -166,10 +166,15 @@ class AppLocalizationsTh extends AppLocalizations {
   String get levelUpperIntermediate => 'ระดับกลางค่อนสูง';
 
   @override
+  String get levelAdvanced => 'ระดับสูง';
+
+  @override
   String get levelAllInSequence => 'ทุกระดับตามลำดับ';
 
   @override
-  String get levelSequenceSub => 'A1 → A2 → B1 → B2 · แนะนำ';
+  String levelSequenceSub(String levels) {
+    return '$levels · แนะนำ';
+  }
 
   @override
   String get levelOrChoose => 'หรือเลือกหนึ่งระดับขึ้นไป';
@@ -183,6 +188,13 @@ class AppLocalizationsTh extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get levelDownload => 'ดาวน์โหลด';
+
+  @override
+  String get levelDownloadFailed =>
+      'ดาวน์โหลดไม่สำเร็จ ตรวจสอบการเชื่อมต่อแล้วลองอีกครั้ง';
 
   @override
   String levelBadge(String level) {
@@ -320,6 +332,30 @@ class AppLocalizationsTh extends AppLocalizations {
   String learnPlural(String plural) {
     return 'พหูพจน์ $plural';
   }
+
+  @override
+  String get posNoun => 'คำนาม';
+
+  @override
+  String get posVerb => 'คำกริยา';
+
+  @override
+  String get posAdjective => 'คำคุณศัพท์';
+
+  @override
+  String get posAdverb => 'คำกริยาวิเศษณ์';
+
+  @override
+  String get posPreposition => 'คำบุพบท';
+
+  @override
+  String get posPronoun => 'คำสรรพนาม';
+
+  @override
+  String get posConjunction => 'คำสันธาน';
+
+  @override
+  String get posPhrase => 'สำนวน';
 
   @override
   String get onboardingIntro =>

@@ -176,10 +176,15 @@ class AppLocalizationsRo extends AppLocalizations {
   String get levelUpperIntermediate => 'Intermediar avansat';
 
   @override
+  String get levelAdvanced => 'Avansat';
+
+  @override
   String get levelAllInSequence => 'Toate nivelurile pe rând';
 
   @override
-  String get levelSequenceSub => 'A1 → A2 → B1 → B2 · recomandat';
+  String levelSequenceSub(String levels) {
+    return '$levels · recomandat';
+  }
 
   @override
   String get levelOrChoose => 'Sau alege unul sau mai multe niveluri';
@@ -195,6 +200,13 @@ class AppLocalizationsRo extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get levelDownload => 'Descarcă';
+
+  @override
+  String get levelDownloadFailed =>
+      'Descărcarea a eșuat. Verifică conexiunea și reîncearcă.';
 
   @override
   String levelBadge(String level) {
@@ -342,6 +354,30 @@ class AppLocalizationsRo extends AppLocalizations {
   String learnPlural(String plural) {
     return 'pl. $plural';
   }
+
+  @override
+  String get posNoun => 'substantiv';
+
+  @override
+  String get posVerb => 'verb';
+
+  @override
+  String get posAdjective => 'adjectiv';
+
+  @override
+  String get posAdverb => 'adverb';
+
+  @override
+  String get posPreposition => 'prepoziție';
+
+  @override
+  String get posPronoun => 'pronume';
+
+  @override
+  String get posConjunction => 'conjuncție';
+
+  @override
+  String get posPhrase => 'expresie';
 
   @override
   String get onboardingIntro =>

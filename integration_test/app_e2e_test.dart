@@ -89,7 +89,7 @@ void main() {
       overrides: [
         sharedPreferencesProvider.overrideWithValue(prefs),
         contentSourceProvider.overrideWithValue(content),
-        wordsProvider.overrideWithValue(words),
+        deckProvider.overrideWithValue(words),
         audioEngineProvider.overrideWithValue(audio),
         clockProvider.overrideWithValue(clock.call),
       ],

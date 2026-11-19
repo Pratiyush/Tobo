@@ -171,10 +171,15 @@ class AppLocalizationsNl extends AppLocalizations {
   String get levelUpperIntermediate => 'Hoger halfgevorderd';
 
   @override
+  String get levelAdvanced => 'Gevorderd';
+
+  @override
   String get levelAllInSequence => 'Alle niveaus op volgorde';
 
   @override
-  String get levelSequenceSub => 'A1 → A2 → B1 → B2 · aanbevolen';
+  String levelSequenceSub(String levels) {
+    return '$levels · aanbevolen';
+  }
 
   @override
   String get levelOrChoose => 'Of kies een of meer niveaus';
@@ -189,6 +194,13 @@ class AppLocalizationsNl extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get levelDownload => 'Downloaden';
+
+  @override
+  String get levelDownloadFailed =>
+      'Downloaden mislukt. Check je verbinding en probeer opnieuw.';
 
   @override
   String levelBadge(String level) {
@@ -334,6 +346,30 @@ class AppLocalizationsNl extends AppLocalizations {
   String learnPlural(String plural) {
     return 'mv. $plural';
   }
+
+  @override
+  String get posNoun => 'zelfst. naamwoord';
+
+  @override
+  String get posVerb => 'werkwoord';
+
+  @override
+  String get posAdjective => 'bijv. naamwoord';
+
+  @override
+  String get posAdverb => 'bijwoord';
+
+  @override
+  String get posPreposition => 'voorzetsel';
+
+  @override
+  String get posPronoun => 'voornaamwoord';
+
+  @override
+  String get posConjunction => 'voegwoord';
+
+  @override
+  String get posPhrase => 'uitdrukking';
 
   @override
   String get onboardingIntro =>

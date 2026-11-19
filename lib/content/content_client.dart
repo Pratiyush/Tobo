@@ -32,6 +32,10 @@ const seedContentVersion = 1;
 /// Levels Wortschatz's words come from.
 const contentLevels = ['a1', 'a2', 'b1', 'b2'];
 
+/// Levels that download on request (spec §4) instead of coming with the
+/// seed: their words arrive whole from the level's words pack.
+const downloadLevels = ['c1'];
+
 /// A file on the CDN: path relative to the base URL, plus its hash and size.
 class RemoteFile {
   const RemoteFile(this.url, this.sha256, this.bytes);
@@ -51,6 +55,7 @@ class ContentManifest {
     required this.minClient,
     required this.lookup,
     required this.words,
+    this.levelWords = const {},
   });
 
   factory ContentManifest.fromJson(Map<String, dynamic> j) {
@@ -64,6 +69,11 @@ class ContentManifest {
           if (levels[level] case final Map<String, dynamic> l)
             level: RemoteFile.fromJson(l['words'] as Map<String, dynamic>),
       },
+      levelWords: {
+        for (final level in downloadLevels)
+          if (levels[level] case {'words': final Map<String, dynamic> w})
+            level: RemoteFile.fromJson(w),
+      },
     );
   }
 
@@ -71,6 +81,9 @@ class ContentManifest {
   final int minClient;
   final RemoteFile lookup;
   final Map<String, RemoteFile> words;
+
+  /// Words packs of the [downloadLevels], keyed like `c1`.
+  final Map<String, RemoteFile> levelWords;
 
   bool get appTooOld => minClient > contentClientVersion;
 }
@@ -100,6 +113,23 @@ Map<String, Object?> wordRowFromCdn(Map<String, dynamic> r) {
     if (first['en'] != null) 'exEn': first['en'],
     'cefr': r['cefr'],
   };
+}
+
+/// Wortschatz rows of a downloaded level's pack: most frequent first (words
+/// without a rank last, in pack order), and without words marked for adults
+/// (`min_age`): Wortschatz has no age check.
+List<Map<String, Object?>> levelRowsFromCdn(List<dynamic> rows) {
+  final kept = [
+    for (final (i, r) in rows.cast<Map<String, dynamic>>().indexed)
+      if (((r['min_age'] as num?) ?? 0) <= 0) (i, r),
+  ];
+  int rank((int, Map<String, dynamic>) e) =>
+      (e.$2['freq_rank'] as num?)?.toInt() ?? 1 << 40;
+  kept.sort((a, b) {
+    final byRank = rank(a).compareTo(rank(b));
+    return byRank != 0 ? byRank : a.$1.compareTo(b.$1);
+  });
+  return [for (final (_, r) in kept) wordRowFromCdn(r)];
 }
 
 /// Clips to download: Wortschatz's ids whose CDN hash differs from the
@@ -180,7 +210,8 @@ class HttpContentFetcher implements ContentFetcher {
 
 /// Installed content on disk: `root/vN/words.json`, `root/vN/clips.json`
 /// and `root/vN/audio/ID.mp3`, plus `root/installed.json` naming the live
-/// version N.
+/// version N. Downloaded levels live apart, in `root/levels/<level>.json`, so
+/// a content update never drops them.
 class ContentStore {
   ContentStore(this.root);
 
@@ -224,6 +255,42 @@ class ContentStore {
     if (version <= seedContentVersion) return null;
     final f = File('${_live.path}/audio/$id.mp3');
     return f.existsSync() ? f.path : null;
+  }
+
+  File _levelFile(String level) => File('${root.path}/levels/$level.json');
+
+  /// A downloaded level: its pack's sha256 and Wortschatz word rows, or null
+  /// when it isn't downloaded (or the file is unreadable).
+  ({String sha256, List<dynamic> words})? level(String level) {
+    try {
+      final j = jsonDecode(
+        _levelFile(level).readAsStringSync(),
+      ) as Map<String, dynamic>;
+      return (sha256: j['sha256'] as String, words: j['words'] as List);
+    } on Object {
+      return null;
+    }
+  }
+
+  /// Writes [level] atomically: a temp file, then a rename over the old one.
+  void installLevel(
+    String level, {
+    required String sha256,
+    required List<Map<String, Object?>> words,
+  }) {
+    final target = _levelFile(level);
+    target.parent.createSync(recursive: true);
+    final tmp = File('${target.path}.tmp');
+    try {
+      tmp.writeAsStringSync(
+        jsonEncode({'sha256': sha256, 'words': words}),
+        flush: true,
+      );
+      tmp.renameSync(target.path);
+    } on Object {
+      if (tmp.existsSync()) tmp.deleteSync();
+      rethrow;
+    }
   }
 
   /// Writes [version] atomically: everything goes to a staging directory,
@@ -330,12 +397,17 @@ class ContentUpdater {
     if (manifest.appTooOld) {
       return (UpdateCheck(UpdateState.appTooOld, manifest: manifest), r.etag);
     }
-    if (!isNewerContent(manifest.contentVersion, store.version)) {
+    final newer = isNewerContent(manifest.contentVersion, store.version);
+    final stale = staleLevels(manifest);
+    if (!newer && stale.isEmpty) {
       return (UpdateCheck(UpdateState.upToDate, manifest: manifest), r.etag);
     }
     final bytes =
-        manifest.lookup.bytes +
-        manifest.words.values.fold<int>(0, (sum, f) => sum + f.bytes);
+        (newer
+            ? manifest.lookup.bytes +
+                  manifest.words.values.fold<int>(0, (sum, f) => sum + f.bytes)
+            : 0) +
+        stale.values.fold<int>(0, (sum, f) => sum + f.bytes);
     return (
       UpdateCheck(
         UpdateState.available,
@@ -344,6 +416,36 @@ class ContentUpdater {
       ),
       r.etag,
     );
+  }
+
+  /// The manifest without an ETag: a level download needs its file list.
+  Future<ContentManifest> manifest() async {
+    final r = await fetcher.get(_url('manifest.json'));
+    if (r.status != 200) throw HttpException('manifest ${r.status}');
+    return ContentManifest.fromJson(
+      jsonDecode(utf8.decode(r.body)) as Map<String, dynamic>,
+    );
+  }
+
+  /// Downloaded levels whose pack changed on the CDN.
+  Map<String, RemoteFile> staleLevels(ContentManifest manifest) => {
+    for (final MapEntry(:key, :value) in manifest.levelWords.entries)
+      if (store.level(key) case final installed?
+          when installed.sha256 != value.sha256)
+        key: value,
+  };
+
+  /// Downloads, verifies and installs [level]'s words. Throws when the CDN
+  /// has no such pack, the hash is wrong or no word is left; whatever was
+  /// installed before stays.
+  Future<void> downloadLevel(ContentManifest manifest, String level) async {
+    final file = manifest.levelWords[level];
+    if (file == null) throw StateError('no $level pack on the CDN');
+    final pack =
+        jsonDecode(utf8.decode(await _verified(file))) as Map<String, dynamic>;
+    final words = levelRowsFromCdn(pack['words'] as List);
+    if (words.isEmpty) throw StateError('the $level pack has no words');
+    store.installLevel(level, sha256: file.sha256, words: words);
   }
 
   Future<List<int>> _verified(RemoteFile file) async {
@@ -355,9 +457,19 @@ class ContentUpdater {
     return r.body;
   }
 
-  /// Downloads, verifies and installs [manifest]'s version. Throws on any
-  /// failure, leaving the installed content untouched.
+  /// Downloads, verifies and installs [manifest]'s version, then refreshes
+  /// downloaded levels whose pack changed. Throws on any failure, leaving
+  /// the content that wasn't replaced yet untouched.
   Future<void> update(ContentManifest manifest) async {
+    if (isNewerContent(manifest.contentVersion, store.version)) {
+      await _updateSeed(manifest);
+    }
+    for (final level in staleLevels(manifest).keys) {
+      await downloadLevel(manifest, level);
+    }
+  }
+
+  Future<void> _updateSeed(ContentManifest manifest) async {
     final lookup = jsonDecode(
       utf8.decode(await _verified(manifest.lookup)),
     ) as Map<String, dynamic>;

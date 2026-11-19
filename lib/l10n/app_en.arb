@@ -227,13 +227,22 @@
   "@levelUpperIntermediate": {
     "description": "CEFR level B2 description. Max ~22 chars."
   },
+  "levelAdvanced": "Advanced",
+  "@levelAdvanced": {
+    "description": "CEFR level C1 description (the level after Upper intermediate). Max ~22 chars."
+  },
   "levelAllInSequence": "All levels in sequence",
   "@levelAllInSequence": {
     "description": "Level option: learn A1, then A2, B1, B2. Max ~28 chars."
   },
-  "levelSequenceSub": "A1 → A2 → B1 → B2 · recommended",
+  "levelSequenceSub": "{levels} · recommended",
   "@levelSequenceSub": {
-    "description": "Subtitle of that option; keep the level codes."
+    "description": "Subtitle of that option; {levels} is the level path, like \"A1 → A2 → B1 → B2 → C1\" (codes, never translated).",
+    "placeholders": {
+      "levels": {
+        "type": "String"
+      }
+    }
   },
   "levelOrChoose": "Or choose one or more levels",
   "@levelOrChoose": {
@@ -247,6 +256,14 @@
         "type": "int"
       }
     }
+  },
+  "levelDownload": "Download",
+  "@levelDownload": {
+    "description": "On the C1 row of the level list before its words are on the phone; tapping downloads them. Shown as \"Download · 1.1 MB\". A verb, max ~16 chars."
+  },
+  "levelDownloadFailed": "Couldn’t download. Check your connection and try again.",
+  "@levelDownloadFailed": {
+    "description": "Under the level name after a failed download; tapping the row tries again. Max ~60 chars."
   },
   "levelBadge": "Level {level}",
   "@levelBadge": {
@@ -436,6 +453,38 @@
         "type": "String"
       }
     }
+  },
+  "posNoun": "noun",
+  "@posNoun": {
+    "description": "Part of speech, shown small under the German word on the Learn card. Grammar term, lower case where your language allows. Max ~16 chars."
+  },
+  "posVerb": "verb",
+  "@posVerb": {
+    "description": "Part of speech, shown small under the German word on the Learn card. Grammar term, lower case where your language allows. Max ~16 chars."
+  },
+  "posAdjective": "adjective",
+  "@posAdjective": {
+    "description": "Part of speech, shown small under the German word on the Learn card. Grammar term, lower case where your language allows. Max ~16 chars."
+  },
+  "posAdverb": "adverb",
+  "@posAdverb": {
+    "description": "Part of speech, shown small under the German word on the Learn card. Grammar term, lower case where your language allows. Max ~16 chars."
+  },
+  "posPreposition": "preposition",
+  "@posPreposition": {
+    "description": "Part of speech, shown small under the German word on the Learn card. Grammar term, lower case where your language allows. Max ~16 chars."
+  },
+  "posPronoun": "pronoun",
+  "@posPronoun": {
+    "description": "Part of speech, shown small under the German word on the Learn card. Grammar term, lower case where your language allows. Max ~16 chars."
+  },
+  "posConjunction": "conjunction",
+  "@posConjunction": {
+    "description": "Part of speech, shown small under the German word on the Learn card. Grammar term, lower case where your language allows. Max ~16 chars."
+  },
+  "posPhrase": "phrase",
+  "@posPhrase": {
+    "description": "Part of speech for a fixed expression such as \"Abstand nehmen\" or \"auf den Punkt bringen\", shown small under it on the Learn card. Lower case where your language allows. Max ~16 chars."
   },
   "onboardingIntro": "Learn German words by playing. What’s your level?",
   "@onboardingIntro": {

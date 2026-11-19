@@ -394,17 +394,23 @@ abstract class AppLocalizations {
   /// **'Upper intermediate'**
   String get levelUpperIntermediate;
 
+  /// CEFR level C1 description (the level after Upper intermediate). Max ~22 chars.
+  ///
+  /// In en, this message translates to:
+  /// **'Advanced'**
+  String get levelAdvanced;
+
   /// Level option: learn A1, then A2, B1, B2. Max ~28 chars.
   ///
   /// In en, this message translates to:
   /// **'All levels in sequence'**
   String get levelAllInSequence;
 
-  /// Subtitle of that option; keep the level codes.
+  /// Subtitle of that option; {levels} is the level path, like "A1 → A2 → B1 → B2 → C1" (codes, never translated).
   ///
   /// In en, this message translates to:
-  /// **'A1 → A2 → B1 → B2 · recommended'**
-  String get levelSequenceSub;
+  /// **'{levels} · recommended'**
+  String levelSequenceSub(String levels);
 
   /// Section caption above the level checkboxes.
   ///
@@ -417,6 +423,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count, plural, =1{1 word} other{{count} words}}'**
   String levelWordCount(int count);
+
+  /// On the C1 row of the level list before its words are on the phone; tapping downloads them. Shown as "Download · 1.1 MB". A verb, max ~16 chars.
+  ///
+  /// In en, this message translates to:
+  /// **'Download'**
+  String get levelDownload;
+
+  /// Under the level name after a failed download; tapping the row tries again. Max ~60 chars.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t download. Check your connection and try again.'**
+  String get levelDownloadFailed;
 
   /// Screen-reader label for a CEFR badge; {level} is like A1.
   ///
@@ -591,6 +609,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'pl. {plural}'**
   String learnPlural(String plural);
+
+  /// Part of speech, shown small under the German word on the Learn card. Grammar term, lower case where your language allows. Max ~16 chars.
+  ///
+  /// In en, this message translates to:
+  /// **'noun'**
+  String get posNoun;
+
+  /// Part of speech, shown small under the German word on the Learn card. Grammar term, lower case where your language allows. Max ~16 chars.
+  ///
+  /// In en, this message translates to:
+  /// **'verb'**
+  String get posVerb;
+
+  /// Part of speech, shown small under the German word on the Learn card. Grammar term, lower case where your language allows. Max ~16 chars.
+  ///
+  /// In en, this message translates to:
+  /// **'adjective'**
+  String get posAdjective;
+
+  /// Part of speech, shown small under the German word on the Learn card. Grammar term, lower case where your language allows. Max ~16 chars.
+  ///
+  /// In en, this message translates to:
+  /// **'adverb'**
+  String get posAdverb;
+
+  /// Part of speech, shown small under the German word on the Learn card. Grammar term, lower case where your language allows. Max ~16 chars.
+  ///
+  /// In en, this message translates to:
+  /// **'preposition'**
+  String get posPreposition;
+
+  /// Part of speech, shown small under the German word on the Learn card. Grammar term, lower case where your language allows. Max ~16 chars.
+  ///
+  /// In en, this message translates to:
+  /// **'pronoun'**
+  String get posPronoun;
+
+  /// Part of speech, shown small under the German word on the Learn card. Grammar term, lower case where your language allows. Max ~16 chars.
+  ///
+  /// In en, this message translates to:
+  /// **'conjunction'**
+  String get posConjunction;
+
+  /// Part of speech for a fixed expression such as "Abstand nehmen" or "auf den Punkt bringen", shown small under it on the Learn card. Lower case where your language allows. Max ~16 chars.
+  ///
+  /// In en, this message translates to:
+  /// **'phrase'**
+  String get posPhrase;
 
   /// Under the German 'Willkommen!' on first launch.
   ///

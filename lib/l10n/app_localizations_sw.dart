@@ -171,10 +171,15 @@ class AppLocalizationsSw extends AppLocalizations {
   String get levelUpperIntermediate => 'Juu ya kati';
 
   @override
+  String get levelAdvanced => 'Juu';
+
+  @override
   String get levelAllInSequence => 'Viwango vyote kwa mfuatano';
 
   @override
-  String get levelSequenceSub => 'A1 → A2 → B1 → B2 · inapendekezwa';
+  String levelSequenceSub(String levels) {
+    return '$levels · inapendekezwa';
+  }
 
   @override
   String get levelOrChoose => 'Au chagua kiwango kimoja au zaidi';
@@ -189,6 +194,13 @@ class AppLocalizationsSw extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get levelDownload => 'Pakua';
+
+  @override
+  String get levelDownloadFailed =>
+      'Imeshindwa kupakua. Angalia muunganisho kisha ujaribu tena.';
 
   @override
   String levelBadge(String level) {
@@ -332,6 +344,30 @@ class AppLocalizationsSw extends AppLocalizations {
   String learnPlural(String plural) {
     return 'wingi: $plural';
   }
+
+  @override
+  String get posNoun => 'nomino';
+
+  @override
+  String get posVerb => 'kitenzi';
+
+  @override
+  String get posAdjective => 'kivumishi';
+
+  @override
+  String get posAdverb => 'kielezi';
+
+  @override
+  String get posPreposition => 'kihusishi';
+
+  @override
+  String get posPronoun => 'kiwakilishi';
+
+  @override
+  String get posConjunction => 'kiunganishi';
+
+  @override
+  String get posPhrase => 'nahau';
 
   @override
   String get onboardingIntro =>

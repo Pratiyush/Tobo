@@ -172,10 +172,15 @@ class AppLocalizationsFi extends AppLocalizations {
   String get levelUpperIntermediate => 'Ylempi keskitaso';
 
   @override
+  String get levelAdvanced => 'Edistynyt taso';
+
+  @override
   String get levelAllInSequence => 'Kaikki tasot järjestyksessä';
 
   @override
-  String get levelSequenceSub => 'A1 → A2 → B1 → B2 · suositus';
+  String levelSequenceSub(String levels) {
+    return '$levels · suositus';
+  }
 
   @override
   String get levelOrChoose => 'Tai valitse yksi tai useampi taso';
@@ -190,6 +195,13 @@ class AppLocalizationsFi extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get levelDownload => 'Lataa';
+
+  @override
+  String get levelDownloadFailed =>
+      'Lataus epäonnistui. Tarkista yhteys ja yritä uudelleen.';
 
   @override
   String levelBadge(String level) {
@@ -333,6 +345,30 @@ class AppLocalizationsFi extends AppLocalizations {
   String learnPlural(String plural) {
     return 'mon. $plural';
   }
+
+  @override
+  String get posNoun => 'substantiivi';
+
+  @override
+  String get posVerb => 'verbi';
+
+  @override
+  String get posAdjective => 'adjektiivi';
+
+  @override
+  String get posAdverb => 'adverbi';
+
+  @override
+  String get posPreposition => 'prepositio';
+
+  @override
+  String get posPronoun => 'pronomini';
+
+  @override
+  String get posConjunction => 'konjunktio';
+
+  @override
+  String get posPhrase => 'sanonta';
 
   @override
   String get onboardingIntro => 'Opi saksan sanoja pelaamalla. Mikä on tasosi?';

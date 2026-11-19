@@ -165,10 +165,15 @@ class AppLocalizationsZh extends AppLocalizations {
   String get levelUpperIntermediate => '中高级';
 
   @override
+  String get levelAdvanced => '高级';
+
+  @override
   String get levelAllInSequence => '按顺序学习所有等级';
 
   @override
-  String get levelSequenceSub => 'A1 → A2 → B1 → B2 · 推荐';
+  String levelSequenceSub(String levels) {
+    return '$levels · 推荐';
+  }
 
   @override
   String get levelOrChoose => '或选择一个或多个等级';
@@ -182,6 +187,12 @@ class AppLocalizationsZh extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get levelDownload => '下载';
+
+  @override
+  String get levelDownloadFailed => '下载失败。请检查网络连接后重试。';
 
   @override
   String levelBadge(String level) {
@@ -317,6 +328,30 @@ class AppLocalizationsZh extends AppLocalizations {
   String learnPlural(String plural) {
     return '复数 $plural';
   }
+
+  @override
+  String get posNoun => '名词';
+
+  @override
+  String get posVerb => '动词';
+
+  @override
+  String get posAdjective => '形容词';
+
+  @override
+  String get posAdverb => '副词';
+
+  @override
+  String get posPreposition => '介词';
+
+  @override
+  String get posPronoun => '代词';
+
+  @override
+  String get posConjunction => '连词';
+
+  @override
+  String get posPhrase => '惯用语';
 
   @override
   String get onboardingIntro => '边玩边学德语单词。你现在是什么等级？';
@@ -793,10 +828,15 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get levelUpperIntermediate => '中高級';
 
   @override
+  String get levelAdvanced => '高級';
+
+  @override
   String get levelAllInSequence => '依序學習所有等級';
 
   @override
-  String get levelSequenceSub => 'A1 → A2 → B1 → B2 · 推薦';
+  String levelSequenceSub(String levels) {
+    return '$levels · 推薦';
+  }
 
   @override
   String get levelOrChoose => '或選擇一個或多個等級';
@@ -810,6 +850,12 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
     );
     return '$_temp0';
   }
+
+  @override
+  String get levelDownload => '下載';
+
+  @override
+  String get levelDownloadFailed => '無法下載。請檢查網路連線後再試一次。';
 
   @override
   String levelBadge(String level) {
@@ -945,6 +991,30 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String learnPlural(String plural) {
     return '複數 $plural';
   }
+
+  @override
+  String get posNoun => '名詞';
+
+  @override
+  String get posVerb => '動詞';
+
+  @override
+  String get posAdjective => '形容詞';
+
+  @override
+  String get posAdverb => '副詞';
+
+  @override
+  String get posPreposition => '介系詞';
+
+  @override
+  String get posPronoun => '代名詞';
+
+  @override
+  String get posConjunction => '連接詞';
+
+  @override
+  String get posPhrase => '慣用語';
 
   @override
   String get onboardingIntro => '邊玩邊學德文單字。你目前是哪個等級？';

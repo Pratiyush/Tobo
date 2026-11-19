@@ -51,7 +51,7 @@ Future<void> main() async {
           sharedPreferencesProvider.overrideWithValue(prefs),
           contentSourceProvider.overrideWithValue(content),
           if (store != null) contentStoreProvider.overrideWithValue(store),
-          wordsProvider.overrideWithValue(words),
+          deckProvider.overrideWithValue(words),
         ],
         child: const GermanWordsApp(),
       ),

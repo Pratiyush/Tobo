@@ -171,10 +171,15 @@ class AppLocalizationsHi extends AppLocalizations {
   String get levelUpperIntermediate => 'उच्च मध्यम';
 
   @override
+  String get levelAdvanced => 'उन्नत';
+
+  @override
   String get levelAllInSequence => 'सभी लेवल क्रम से';
 
   @override
-  String get levelSequenceSub => 'A1 → A2 → B1 → B2 · सुझाया गया';
+  String levelSequenceSub(String levels) {
+    return '$levels · सुझाया गया';
+  }
 
   @override
   String get levelOrChoose => 'या एक या ज़्यादा लेवल चुनें';
@@ -189,6 +194,13 @@ class AppLocalizationsHi extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get levelDownload => 'डाउनलोड करें';
+
+  @override
+  String get levelDownloadFailed =>
+      'डाउनलोड नहीं हो सका। कनेक्शन जाँचें और फिर कोशिश करें।';
 
   @override
   String levelBadge(String level) {
@@ -332,6 +344,30 @@ class AppLocalizationsHi extends AppLocalizations {
   String learnPlural(String plural) {
     return 'बहुवचन: $plural';
   }
+
+  @override
+  String get posNoun => 'संज्ञा';
+
+  @override
+  String get posVerb => 'क्रिया';
+
+  @override
+  String get posAdjective => 'विशेषण';
+
+  @override
+  String get posAdverb => 'क्रियाविशेषण';
+
+  @override
+  String get posPreposition => 'संबंधबोधक';
+
+  @override
+  String get posPronoun => 'सर्वनाम';
+
+  @override
+  String get posConjunction => 'समुच्चयबोधक';
+
+  @override
+  String get posPhrase => 'मुहावरा';
 
   @override
   String get onboardingIntro =>

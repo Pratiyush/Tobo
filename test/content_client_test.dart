@@ -16,28 +16,6 @@ import 'package:german_words/providers/settings_provider.dart';
 
 import 'helpers.dart';
 
-/// Serves a map of path -> bytes and records what was fetched.
-class FakeFetcher implements ContentFetcher {
-  FakeFetcher(this.files, {this.etag = '"e1"'});
-
-  final Map<String, List<int>> files;
-  final String etag;
-  final fetched = <String>[];
-
-  @override
-  Future<FetchResult> get(Uri url, {String? etag}) async {
-    final path = url.path.substring(1);
-    fetched.add(path);
-    if (etag != null && etag == this.etag && path == 'manifest.json') {
-      return FetchResult(304, const [], etag);
-    }
-    final body = files[path];
-    return body == null
-        ? const FetchResult(404, [], null)
-        : FetchResult(200, body, this.etag);
-  }
-}
-
 String _hash(List<int> b) => sha256.convert(b).toString();
 
 /// A tiny CDN: version [version], 3 words, word 0's clip changed upstream.

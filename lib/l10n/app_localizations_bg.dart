@@ -170,10 +170,15 @@ class AppLocalizationsBg extends AppLocalizations {
   String get levelUpperIntermediate => 'Средно напреднало';
 
   @override
+  String get levelAdvanced => 'Напреднало';
+
+  @override
   String get levelAllInSequence => 'Всички нива поред';
 
   @override
-  String get levelSequenceSub => 'A1 → A2 → B1 → B2 · препоръчително';
+  String levelSequenceSub(String levels) {
+    return '$levels · препоръчително';
+  }
 
   @override
   String get levelOrChoose => 'Или избери едно или няколко нива';
@@ -188,6 +193,13 @@ class AppLocalizationsBg extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get levelDownload => 'Изтегли';
+
+  @override
+  String get levelDownloadFailed =>
+      'Изтеглянето не успя. Провери връзката и опитай пак.';
 
   @override
   String levelBadge(String level) {
@@ -331,6 +343,30 @@ class AppLocalizationsBg extends AppLocalizations {
   String learnPlural(String plural) {
     return 'мн. ч. $plural';
   }
+
+  @override
+  String get posNoun => 'съществително';
+
+  @override
+  String get posVerb => 'глагол';
+
+  @override
+  String get posAdjective => 'прилагателно';
+
+  @override
+  String get posAdverb => 'наречие';
+
+  @override
+  String get posPreposition => 'предлог';
+
+  @override
+  String get posPronoun => 'местоимение';
+
+  @override
+  String get posConjunction => 'съюз';
+
+  @override
+  String get posPhrase => 'израз';
 
   @override
   String get onboardingIntro =>

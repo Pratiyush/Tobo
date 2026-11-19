@@ -172,10 +172,15 @@ class AppLocalizationsFil extends AppLocalizations {
   String get levelUpperIntermediate => 'Mataas na panggitna';
 
   @override
+  String get levelAdvanced => 'Abante';
+
+  @override
   String get levelAllInSequence => 'Lahat ng level, sunod-sunod';
 
   @override
-  String get levelSequenceSub => 'A1 → A2 → B1 → B2 · inirerekomenda';
+  String levelSequenceSub(String levels) {
+    return '$levels · inirerekomenda';
+  }
 
   @override
   String get levelOrChoose => 'O pumili ng isa o higit pang level';
@@ -190,6 +195,13 @@ class AppLocalizationsFil extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get levelDownload => 'I-download';
+
+  @override
+  String get levelDownloadFailed =>
+      'Hindi na-download. Tingnan ang koneksyon mo at subukan ulit.';
 
   @override
   String levelBadge(String level) {
@@ -335,6 +347,30 @@ class AppLocalizationsFil extends AppLocalizations {
   String learnPlural(String plural) {
     return 'maramihan: $plural';
   }
+
+  @override
+  String get posNoun => 'pangngalan';
+
+  @override
+  String get posVerb => 'pandiwa';
+
+  @override
+  String get posAdjective => 'pang-uri';
+
+  @override
+  String get posAdverb => 'pang-abay';
+
+  @override
+  String get posPreposition => 'pang-ukol';
+
+  @override
+  String get posPronoun => 'panghalip';
+
+  @override
+  String get posConjunction => 'pangatnig';
+
+  @override
+  String get posPhrase => 'sawikain';
 
   @override
   String get onboardingIntro =>

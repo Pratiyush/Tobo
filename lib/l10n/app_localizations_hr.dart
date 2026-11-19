@@ -176,10 +176,15 @@ class AppLocalizationsHr extends AppLocalizations {
   String get levelUpperIntermediate => 'Viša srednja razina';
 
   @override
+  String get levelAdvanced => 'Napredna razina';
+
+  @override
   String get levelAllInSequence => 'Sve razine redom';
 
   @override
-  String get levelSequenceSub => 'A1 → A2 → B1 → B2 · preporučeno';
+  String levelSequenceSub(String levels) {
+    return '$levels · preporučeno';
+  }
 
   @override
   String get levelOrChoose => 'Ili odaberi jednu ili više razina';
@@ -195,6 +200,13 @@ class AppLocalizationsHr extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get levelDownload => 'Preuzmi';
+
+  @override
+  String get levelDownloadFailed =>
+      'Preuzimanje nije uspjelo. Provjeri vezu i pokušaj opet.';
 
   @override
   String levelBadge(String level) {
@@ -341,6 +353,30 @@ class AppLocalizationsHr extends AppLocalizations {
   String learnPlural(String plural) {
     return 'mn. $plural';
   }
+
+  @override
+  String get posNoun => 'imenica';
+
+  @override
+  String get posVerb => 'glagol';
+
+  @override
+  String get posAdjective => 'pridjev';
+
+  @override
+  String get posAdverb => 'prilog';
+
+  @override
+  String get posPreposition => 'prijedlog';
+
+  @override
+  String get posPronoun => 'zamjenica';
+
+  @override
+  String get posConjunction => 'veznik';
+
+  @override
+  String get posPhrase => 'izraz';
 
   @override
   String get onboardingIntro =>
