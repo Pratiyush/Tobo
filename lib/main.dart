@@ -19,7 +19,7 @@ Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   try {
     // Load both at once; the splash stays up until the first frame.
-    // CONTENT_CDN_ENABLED off (default): bundled seed only, no store, no
+    // With CONTENT_CDN_ENABLED=false: bundled seed only, no store, no
     // network content requests.
     final store = contentCdnEnabled
         ? ContentStore(

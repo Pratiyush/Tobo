@@ -3,8 +3,7 @@
 // becomes a choice and its words get their own lists after B2, and a C1
 // word (no recording yet) is read by the phone's German voice.
 //
-//   flutter test integration_test/c1_e2e_test.dart -d <device> \
-//     --dart-define=CONTENT_CDN_ENABLED=true
+//   flutter test integration_test/c1_e2e_test.dart -d <device>
 import 'dart:io';
 
 import 'package:flutter/material.dart';

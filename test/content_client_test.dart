@@ -234,8 +234,12 @@ void main() {
     expect(Directory('${tmp.path}/v2').existsSync(), isFalse);
   });
 
-  test('CONTENT_CDN_ENABLED defaults to off', () {
-    expect(contentCdnEnabled, isFalse);
+  // On since 19 Nov (hub, owner 41A): the Wortschatz privacy policy now has
+  // its "New learning content (downloads)" section. Release builds check
+  // for updates and can download C1; `--dart-define=CONTENT_CDN_ENABLED=false`
+  // still builds an app that makes no content requests.
+  test('CONTENT_CDN_ENABLED defaults to on', () {
+    expect(contentCdnEnabled, isTrue);
   });
 
   testWidgets('with the CDN client off: no store, no checks, no Settings row', (

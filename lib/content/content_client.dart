@@ -13,11 +13,14 @@ import 'dart:io';
 import 'package:crypto/crypto.dart';
 import 'package:http/http.dart' as http;
 
-/// The CDN client is off unless built with `--dart-define=CONTENT_CDN_ENABLED=true`
-/// (hub decision, 2026-11-09): off, the app uses only its bundled seed and
-/// makes no content requests at all. Turn it on once the privacy policy has
-/// its content-downloads section.
-const contentCdnEnabled = bool.fromEnvironment('CONTENT_CDN_ENABLED');
+/// The CDN client: daily update checks and the C1 download. On since
+/// 2026-11-19, when the Wortschatz privacy policy gained its content-downloads
+/// section (hub, owner 41A). `--dart-define=CONTENT_CDN_ENABLED=false` builds
+/// an app that uses only its bundled seed and makes no content requests.
+const contentCdnEnabled = bool.fromEnvironment(
+  'CONTENT_CDN_ENABLED',
+  defaultValue: true,
+);
 
 /// The live CDN. The local `content/tools/serve` mirrors it for tests.
 const contentBaseUrl = 'https://german-content.pratiyush1.workers.dev';
