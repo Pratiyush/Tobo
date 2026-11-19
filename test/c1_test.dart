@@ -91,6 +91,14 @@ void main() {
       expect(levelPath(Level.values), 'A1 → A2 → B1 → B2 → C1');
     });
 
+    test("word counts group thousands the language's way", () {
+      expect(en.levelWordCount(2245), '2,245 words');
+      expect(
+        lookupAppLocalizations(const Locale('de')).levelWordCount(2245),
+        contains('2.245'),
+      );
+    });
+
     test('every language names C1, apart from B2', () {
       for (final locale in AppLocalizations.supportedLocales) {
         final l = lookupAppLocalizations(locale);

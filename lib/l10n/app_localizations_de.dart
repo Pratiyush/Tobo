@@ -186,11 +186,15 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String levelWordCount(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count Wörter',
-      one: '$count Wort',
+      other: '$countString Wörter',
+      one: '$countString Wort',
     );
     return '$_temp0';
   }

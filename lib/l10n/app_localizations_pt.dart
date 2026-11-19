@@ -187,11 +187,15 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String levelWordCount(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count palavras',
-      one: '$count palavra',
+      other: '$countString palavras',
+      one: '$countString palavra',
     );
     return '$_temp0';
   }
@@ -890,11 +894,15 @@ class AppLocalizationsPtPt extends AppLocalizationsPt {
 
   @override
   String levelWordCount(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count palavras',
-      one: '$count palavra',
+      other: '$countString palavras',
+      one: '$countString palavra',
     );
     return '$_temp0';
   }

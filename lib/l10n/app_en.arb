@@ -253,7 +253,8 @@
     "description": "Under a level name: how many words it has.",
     "placeholders": {
       "count": {
-        "type": "int"
+        "type": "int",
+        "format": "decimalPattern"
       }
     }
   },

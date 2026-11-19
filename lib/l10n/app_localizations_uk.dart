@@ -193,13 +193,17 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String levelWordCount(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count слів',
-      many: '$count слів',
-      few: '$count слова',
-      one: '$count слово',
+      other: '$countString слів',
+      many: '$countString слів',
+      few: '$countString слова',
+      one: '$countString слово',
     );
     return '$_temp0';
   }
