@@ -2,8 +2,9 @@
 
 A Flutter app (Android and iOS) for learning German vocabulary, in an arcade
 style: blue background, white cards, orange buttons. It will be free and
-ad-supported (personalised AdMob ads behind consent, not built yet; see
-`AGENTS.md`). There is no paywall and nothing is locked behind points.
+ad-supported: personalised AdMob ads behind consent are built and stay off
+behind the `ADS_ENABLED` flag (see `AGENTS.md`). There is no paywall and
+nothing is locked behind points. The interface is in 40 languages.
 
 ## Features
 
@@ -24,12 +25,18 @@ ad-supported (personalised AdMob ads behind consent, not built yet; see
 - Points, level and daily streak. Learned words come back for practice on a
   simple Leitner schedule (1, 2, 4, 8, 16 days). The *Count games as practice*
   setting lets game answers count toward that schedule.
-- Every word plays a recorded pronunciation (ElevenLabs renders shared with Lernle;
+- Every bundled word plays a recorded pronunciation (ElevenLabs renders shared with Lernle;
   nouns with their article). Example sentences use the device's German TTS.
+- **Levels** A1–B2 come with the app; **C1** (2,300 words) downloads from the
+  shared german-content CDN on a tap in Settings → Levels, or on Wi-Fi when
+  allowed. The app also checks the CDN once a day for new word data
+  (`--dart-define=CONTENT_CDN_ENABLED=false` builds an app with no content
+  requests). C1 words are read by the device's German voice until the app
+  fetches their clips.
 
 ## Words
 
-`assets/words_de.json` contains 676 words. They come from the reviewed deck in
+`assets/words_de.json` contains the 676 bundled A1–B2 words (C1 comes from the CDN). They come from the reviewed deck in
 [Pratiyush/lernle](https://github.com/Pratiyush/lernle) (`content/lemmas/de.jsonl`),
 with bare articles removed. To refresh it:
 
